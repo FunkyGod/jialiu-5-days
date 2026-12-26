@@ -95,3 +95,9 @@
 - `precheck-review`：`preaudit_status: passed`、`blockers: []`（仅保留历史驳回提醒）。
 - 已重新提交审核：`audit_id 1591236`，`status: reviewing`；`get-version` 回读 V-20261226 审核中，最新事件 `review_submitted`。上线方式仍为审核通过后立即上线。宣传图 v7 与 H5 包体未改动、未重传。
 - 其他平台无变化：抖音小站已上线；小红书 1.0.0 审核中；B站 Toy 等授权恢复。
+
+## 七、2026-12-26 16:40（北京时间）TapTap 实机视频驳回修复重提 + B站 Toy 授权结果
+
+- **TapTap 开发者平台**：第四次审核驳回，原因「请确保实机视频中游戏真实画面面积占比不低于 80%」。检查原 `gameplay-demo.mp4`（780×1688）发现游戏实际画面仅占左上 390×844，其余为灰色空白（有效面积约 25%）。已用 ffmpeg 裁出 390×844 游戏画面并放大到 780×1688（H.264，25fps，20.96s，3.94MB，全程 100% 游戏画面），生成 `dist/taptap-platform/materials/gameplay-demo-v2.mp4`；`upload-video --scene gameplay_demo_video` 上传得到 videoId `6354092`，`save-changes` 回填 `gameplay_demo_video`（updated_fields 含该字段、stale=[]）并回读确认；`precheck-review` passed、blockers=[]；已重新提交审核（audit_id `1591236`，status `reviewing`），`get-version` 回读 V-20261226 审核中。宣传图 v7、H5 包体未动。
+- **B站 Toy**：已在 Cindy 管理的 Chrome 中完整浏览权限内容、勾选协议并点击「确认授权」，成功进入官方 OAuth 回调；回调页显示「TOY CLI 暂无权限 / 当前账号未在 Toy CLI 白名单内 / TOY_AUTH_DENIED」，CLI 不保存本次登录态。`toy_status` 仍 logged_in=false。结论：账号「猫咪不吃愚」尚未通过 Toy CLI 白名单准入，需等官方对资格申请帖（https://www.bilibili.com/opus/1286004068519510024）审核通过并下发权限后再执行 toy_login → toy_preview → toy_submit。当前无需用户重复授权，只需等待平台资格审核结果。
+- **小红书小工具**：appId `6b2f36838eb4360015121a59` 仍 status=1 审核中，rejectReason 为空。
