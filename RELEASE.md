@@ -113,3 +113,10 @@
 
 - 小红书小工具：redapp 实时查询 appId `6b2f36838eb4360015121a59` v1.0.0，`status=2`「已发布」，`rejectReason` 为空；history 显示 `auditStatus=2`「审核通过」（通过/发布时间 2026-12-26 20:00:11）。无需重复提审。
 - 至此《甲流 5 天闯关》主要平台均已上线/发布：TapTap Play、TapTap 开发者平台（https://www.taptap.cn/app/1212251 ）、Cloudflare Pages、抖音小站、小红书小工具、GitHub。仅 B站 Toy 受账号 Toy CLI 白名单限制（TOY_AUTH_DENIED），等平台资格审核。
+
+## 十、2026-12-27 06:36 回查（B站 Toy 白名单例行核实）
+
+- B站 Toy：`toy_status` 仍 `logged_in=false`（未登录）；申请帖 https://www.bilibili.com/opus/1286004068519510024 评论数 0、无回复，未收到官方私信发放白名单通知；资格仍未通过，未重复授权/未上传提审。
+- 小红书小工具：appId `6b2f36838eb4360015121a59` 仍 `status=2`「已发布」，无异常。
+- 抖音小站：task `7723425225068776227` 仍处理成功/已投稿，无新增驳回或异常。
+- TapTap 开发者平台商店页 https://www.taptap.cn/app/1212251 HTTP 200；其余平台无变化。
