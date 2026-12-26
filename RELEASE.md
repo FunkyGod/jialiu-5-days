@@ -64,3 +64,34 @@
 
 
 > 平台范围说明（用户 2026-12-26）：发布平台**不包含微信小游戏**，无需为微信小游戏做适配或发布。
+
+## 五、2026-12-26 15:21（北京时间）发布回查与修复
+
+本次以实时后台结果为准。项目及父目录未找到 AGENTS.md；开始前 git status/diff 为空。主版本未改动，平台素材、回执仅保存在 dist/ 下。
+
+| 平台 | 最新核验结果 | 本次处理与证据 |
+| --- | --- | --- |
+| 抖音小站 | **已上线** | 创作者中心 https://creator.douyin.com/creator-micro/content/manage 切换“审核状态→已发布”后仍列出《甲流5天闯关》，投稿时间 12:05，5 次播放。以此确认上线，不以 CLI published=true 推断审核通过。对应 task 7723425225068776227 / app_id ttaa4bdcf6356322fc21 / 0.0.2。 |
+| TapTap 开发者平台 | **v7 宣传图已回填，第三次提审成功，审核中** | 实时发现二审已驳回，新增“直接使用原生截图，请后期排版”意见。用既有原创角色/实验美术重新制作横版与方形宣传海报，经 Art/Core 生成并核实成品 1920×1080、1440×1440，JPG 均小于 4MB。两图上传并 save-changes，updated_fields 含两图、stale=[]，随后回读 URL 一致。预检 passed、blockers=[]；历史驳回提醒保留，不视为本次通过保证。以稳定幂等键 jl-review-v7-20261226 提审成功，audit_id/version_id=1591236；get-version 回读 V-20261226 reviewing，最新 review_submitted 时间 15:19:13。审核通过后立即上线，Android/iOS 配置正式上线，小游戏广告关闭。未重传 H5 包，未重复提交旧 v5 图。 |
+| 小红书小工具 | **1.0.0 审核中，无驳回原因** | redapp 1.0.7/prod/thirdAgent 实时查询 appId 6b2f36838eb4360015121a59，status=1、statusText=审核中、rejectReason 空；没有重复提交。 |
+| B站 Toy（共享资格） | **未登录，当前白名单结果待 OAuth 回调确认** | 申请帖 https://www.bilibili.com/opus/1286004068519510024 为 0 评论；官方私信仅 12/24 的资格申请自动指引，无发放通知。本次 toy_login 打开既有“猫咪不吃愚”账号的基础信息授权页，按既有授权执行普通勾选、确认、滚动权限区，但页面仍提示“请先浏览完权限内容”，未进入回调。定位到 Cindy 管理的 Chrome 窗口处于最小化；原生恢复被宿主 USER_INPUT_ACTIVE 拒绝，未争抢前台。toy_status 仍 logged_in=false。**不能将本次未完成授权写成新一次 TOY_AUTH_DENIED**；此前白名单拒绝仅为历史记录。用户暂停鼠标键盘操作并恢复 Cindy 授权窗口后可续接同一登录；授权成功再查资格，有资格即预检→预览→提审。未重复申请、未发私信、未绕白名单。 |
+| TapTap Play | **公开 live，check passed** | manage_game status 核对 u-d79mujzrbm / 快照 2f920204975873131346，公开地址 https://play.taptap.com/p/48cvyx-jialiu-5-days HTTP 200。 |
+| 自有站 | **可访问** | https://jialiu.funkygod.vip HTTP 200，3777 bytes；本次仅验证可达性，未重做游戏全流程验收。 |
+
+### 本次产物与回执
+
+- 横版：`dist/taptap-platform/materials/banner-1920x1080-v7.jpg`；assetId 1763363；https://img-tc.tapimg.com/market/images/886b785cfe3c6b91e4aff35a8da16b73.jpg
+- 方图：`dist/taptap-platform/materials/square-1440x1440-v7.jpg`；assetId 1763409；https://img-tc.tapimg.com/market/images/8b632e8002ed7ac5edd612857f676e64.jpg
+- 原始上传、字段变更与审核读回：`dist/taptap-platform/receipts/20261226-v7.json`。dist/ 被 Git 忽略，文件保存在本机，不声称已经提交到远端仓库。
+- 两张图为宣传插画，不是游戏截图；保留真实截图字段。确定性尺寸/大小已校验，语义与最终素材审核仍由平台判断。参照[游戏物料要求 5.1–5.2](https://developer.taptap.cn/docs/store/release/publish/material/)与[审核规范 2.7](https://developer.taptap.cn/docs/store/release/publish/agree/)。
+- 当前待办：TapTap 与小红书等待审核；B站恢复上述授权流程后查资格。本轮无须重复上传或提审。
+- 收尾复核：TapTap 同版仍为 reviewing；B站 `dist/bilibili-toy/` 再预检 errors=[]、warnings=[]，入口3860字节、29文件、总13107859字节。登录回调尚未完成，未上传或提审 Toy。
+- 后续运营参考：当前为首次正式上线申请阶段，[首发上线期运营手册](https://developer.taptap.cn/docs/store/operation/events/events-handbook/)介绍首发期间平台资源及社区活动使用方式，不代表已获得推荐资格。
+
+## 六、2026-12-26 15:37（北京时间）TapTap 开发者平台再次驳回并修复重提
+
+- 平台通知《甲流 5 天闯关》未通过审核；`get-version` 回读 V-20261226（version_id `1591236`）`status=rejected`，驳回原因：「您的开发者的话中包含“欢迎在评论区告诉我你的建议，我会继续改进。”，存在引导用户前往评论区进行评价的内容，请删除相关表述后重新提交。」
+- 处理：读取 `developer-info` 模块，删除「开发者的话」末尾引导评论的句子，其余内容保留（107 字）；`save-changes` 写入成功（`updated_fields: developer_message`，`stale: []`），回读确认已无「评论区」表述。
+- `precheck-review`：`preaudit_status: passed`、`blockers: []`（仅保留历史驳回提醒）。
+- 已重新提交审核：`audit_id 1591236`，`status: reviewing`；`get-version` 回读 V-20261226 审核中，最新事件 `review_submitted`。上线方式仍为审核通过后立即上线。宣传图 v7 与 H5 包体未改动、未重传。
+- 其他平台无变化：抖音小站已上线；小红书 1.0.0 审核中；B站 Toy 等授权恢复。
