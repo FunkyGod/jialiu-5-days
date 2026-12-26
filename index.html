@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#FFF7E8">
+<title>甲流 5 天闯关 · 科普小游戏</title>
+<link rel="icon" type="image/png" href="assets/art/icon-virus.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= 开始页 ================= -->
+  <section id="screen-start" class="screen screen-start active">
+    <div class="start-art" id="startArt"></div>
+    <h1 class="game-title">甲流 5 天闯关</h1>
+    <p class="game-sub">我的免疫保卫战 · 科普小游戏</p>
+    <div class="badge-row">
+      <span class="badge b-orange">5 天病程</span>
+      <span class="badge b-blue">5 个互动小实验</span>
+      <span class="badge b-green">5 张知识卡</span>
+    </div>
+    <p class="start-desc">扮演得了甲流的小甲，用 5 天时间做对选择：正确用药、照顾身体、赶走病毒！</p>
+    <button class="btn btn-primary" id="btnStart">开始闯关</button>
+    <p class="disclaimer">本游戏为科普内容，不替代医生诊断和处方。<br>用药请遵医嘱或按说明书。</p>
+  </section>
+
+  <!-- ================= 游戏页 ================= -->
+  <section id="screen-game" class="screen screen-game">
+    <header class="hud" id="hud">
+      <div class="hud-top">
+        <div class="day-badge"><span id="hudDay">第 1 天</span><span class="day-total">/ 5 天</span></div>
+        <div class="day-dots" id="hudDots"></div>
+        <div class="hud-actions">
+          <button class="btn-restart" id="btnSound" aria-label="音效开关" title="音效开关"></button>
+          <button class="btn-restart" id="btnRestartHud" aria-label="重新开始" title="重新开始"></button>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat stat-temp" id="statTemp">
+          <div class="stat-top"><span class="stat-ic" id="icTemp"></span>体温</div>
+          <div class="stat-val" id="statTempVal">39.0°C</div>
+          <div class="stat-bar"><b id="statTempBar" style="width:75%"></b></div>
+        </div>
+        <div class="stat stat-energy" id="statEnergy">
+          <div class="stat-top"><span class="stat-ic" id="icEnergy"></span>体力</div>
+          <div class="stat-val" id="statEnergyVal">45</div>
+          <div class="stat-bar"><b id="statEnergyBar" style="width:45%"></b></div>
+        </div>
+        <div class="stat stat-virus" id="statVirus">
+          <div class="stat-top"><span class="stat-ic" id="icVirus"></span>病毒量</div>
+          <div class="stat-val" id="statVirusVal">65</div>
+          <div class="stat-bar"><b id="statVirusBar" style="width:65%"></b></div>
+        </div>
+      </div>
+    </header>
+    <main class="stage" id="stage"></main>
+    <footer class="action-bar" id="actionBar" hidden></footer>
+  </section>
+
+  <!-- ================= 结算页 ================= -->
+  <section id="screen-end" class="screen screen-end"></section>
+
+</div>
+
+<!-- 成绩海报弹层 -->
+<div class="poster-modal" id="posterModal" hidden>
+  <div class="poster-box">
+    <img class="poster-img" id="posterImg" alt="通关成绩海报" draggable="false">
+    <div class="poster-note">长按图片可保存，或点「保存海报」下载</div>
+    <div class="poster-actions">
+      <a class="btn btn-yellow" id="posterDownload" download="甲流5天闯关-通关成绩.png">保存海报</a>
+      <button class="btn btn-primary" id="posterClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/art-config.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
