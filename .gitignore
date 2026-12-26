@@ -8,3 +8,4 @@ dist/
 .DS_Store
 Thumbs.db
 nul
+.dy_check.json
