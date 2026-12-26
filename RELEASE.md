@@ -33,7 +33,7 @@
    - B 站 Toy：`bilibili-toy-publisher` 插件（HTML 游戏/zip/构建产物发布到 B 站 Toy、预览、提交审核、更新）
    - 小红书小工具：`redapp-cli` 技能 + `minitool-zip-builder` 技能（离线 zip，按 minitool 规范校验打包后用 redapp 上传/预览/送审）
    - TapTap：`taptap-cli` / `taptap-play` 插件（按平台要求评估是否适合 TapTap Play 或开发者发布）
-   - 其他常见 H5/小游戏平台（微信小游戏、QQ 小游戏、4399、itch.io 等）：如账号/工具可用则按同样流程发布，不可用如实记录原因。
+   - 其他常见 H5/小游戏平台（QQ 小游戏、4399、itch.io 等）：如账号/工具可用则按同样流程发布，不可用如实记录原因。**不含微信小游戏（用户明确排除，无需适配/发布）。**
 3. **可能的适配点**（按平台实际要求处理）：
    - 需要打包成 zip / 单文件 HTML / 特定目录结构（如 `game.json`、`project.config.json`、小红书小工具入口要求）
    - 需要封面图、图标、截图、简介：可从 `assets/art/cover.png`、`assets/art/preview.png` 及本地截图产出；截图可用无头 Chrome 在 `C:/Program Files/Google/Chrome/Application/chrome.exe`、playwright-core 位于 `C:/Users/11316/AppData/Local/Temp/jl-test/node_modules`
@@ -52,7 +52,14 @@
 
 | 平台 | 状态（已发布/送审中/需用户操作/不适合） | 账号/主体 | 包或链接 | 审核状态 / 备注 | 时间 |
 | --- | --- | --- | --- | --- | --- |
-| （待发布助理填写） | | | | | |
+| TapTap Play（社区版） | ✅ 已上线 | 闲闲的号（TapTap Play 账号「古妞妞」） | https://play.taptap.com/p/48cvyx-jialiu-5-days （快照 `2f920204975873131346`） | check passed，社区版公开可玩；适配包 `dist/taptap-play/`（图片压缩为 webp/jpg，首屏估算 1.1MB；安全区与存档桥接） | 2026-12-26 11:25 |
+| 小红书小工具 | 已送审·审核中 | redapp 账号（thirdAgent） | appId `6b2f36838eb4360015121a59`，v1.0.0；包 `dist/jialiu-xhs-1.0.0.zip` | 预览码已生成并经用户扫码确认；已 `submit --confirm` 送审，status=1 审核中；类目 learning_education；已按规范移除下载按钮改为长按保存 | 2026-12-26 11:38 |
+| B站 Toy | 待用户 OAuth 授权 | — | 包 `dist/bilibili-toy/`（入口 index.html 3.8KB，29 文件 13.1MB），封面/图标 `dist/bilibili-toy-materials/` | 本地预检通过（0 error/0 warning）；但 toy CLI 仍未登录，需用户在浏览器完成官方 OAuth 授权（链接见对话） | 2026-12-26 11:50 |
+| 抖音小站 | 进行中·需 Canvas 迁移 | 抖音账号（CLI 已登录且已开通资格，v1.3.1） | 适配目录 `dist/douyin/` | `check` 已通过（0 error；已去运行时合成音改预制 MP3、去 window.confirm、补 dy.deferFeedReady）；但无头预览 `screen_painted=false`：本作是纯 DOM/CSS 界面，抖音小站容器只显示 Canvas，需把界面迁移到 Canvas 2D 后才能上传提审 | 2026-12-26 11:45 |
+| GitHub | ✅ 已开源 | FunkyGod | https://github.com/FunkyGod/jialiu-5-days （MIT） | 已去隐私信息，含源码、原图、截图与发布记录 | 2026-12-26 11:31 |
+| Cloudflare Pages | ✅ 已部署 | funkygod.vip | https://jialiu.funkygod.vip （项目 jialiu-5-days） | 连接 GitHub main 自动构建（`node tools/build-pages.mjs` → `dist/pages`），自定义域 active | 2026-12-26 11:31 |
 
 > 授权补充（用户 2026-12-26 再次确认）：发布助理全权处理，确保在各常用可见平台发布成功；可在电脑上直接操作（有电脑操作权限）；遇阻塞点及时通知用户。
 
+
+> 平台范围说明（用户 2026-12-26）：发布平台**不包含微信小游戏**，无需为微信小游戏做适配或发布。
